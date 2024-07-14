@@ -22,8 +22,8 @@ export PATH="$PATH:$HOME/anaconda3/bin"
 
 # Set-up FZF key bindings (CTRL R for fuzzy history finder)
 source <(fzf --zsh)
-g16root="~/Programs/Gaussian"
-GAUSS_SCRDIR="~/Programs/Gaussian/scratch"
+g16root="$HOME/Programs/Gaussian"
+GAUSS_SCRDIR="$HOME/Programs/Gaussian/scratch"
 
 export g16root GAUSS_SCRDIR
 . $g16root/g16/bsd/g16.profile
@@ -38,18 +38,18 @@ setopt appendhistory
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('~/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('$HOME/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "~/anaconda3/etc/profile.d/conda.sh" ]; then
-        . "~/anaconda3/etc/profile.d/conda.sh"
+    if [ -f "$HOME/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "$HOME/anaconda3/etc/profile.d/conda.sh"
     else
-        export PATH="~/anaconda3/bin:$PATH"
+        export PATH="$HOME/anaconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
 # <<< conda initialize <<<
 
-export HYPRSHOT_DIR="~/Pictures"
+export HYPRSHOT_DIR="$HOME/Pictures"
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
