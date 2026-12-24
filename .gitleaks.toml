@@ -1,0 +1,11 @@
+title = "Dotfiles secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "weather-api-token"
+description = "Hardcoded weather API credential"
+regex = '''(?i)(?:api[_-]?token|openweather[_-]?api[_-]?key)\s*[=:]\s*["']([a-f0-9]{32})["']'''
+secretGroup = 1
+keywords = ["api_token", "api-token", "openweather"]

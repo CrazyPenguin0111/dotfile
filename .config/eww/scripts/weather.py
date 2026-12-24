@@ -1,11 +1,15 @@
 #!/usr/bin/python
 
-import requests, json, sys, time
+import json
+import os
+import sys
+import time
 
-API_TOKEN = ""
+API_TOKEN = os.environ.get("OPENWEATHER_API_KEY", "").strip()
 UNITS = 'metric'
 LANG = 'en'
-CITY = "Karnataka"
+CITY = os.environ.get("WEATHER_CITY", "").strip()
+EMPTY_WEATHER = {"icon": "", "temp": "", "desc": ""}
 
 def get_icon(code):
     icons = {
@@ -36,25 +40,38 @@ def get_icon(code):
 
 
 def main():
-    response = requests.get(f"https://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_TOKEN}&lang={LANG}&units={UNITS}").json()
-    data = {
-        "icon": get_icon(response['weather'][0]['icon']),
-        "temp": str(round(response['main']['temp'])) + "°",
-        "desc": response['weather'][0]['description'].capitalize()
-    }
-    return data
+    if not API_TOKEN or not CITY:
+        return EMPTY_WEATHER
+
+    import requests
+
+    try:
+        response = requests.get(
+            "https://api.openweathermap.org/data/2.5/weather",
+            params={"q": CITY, "appid": API_TOKEN, "lang": LANG, "units": UNITS},
+            timeout=15,
+        )
+        response.raise_for_status()
+        weather = response.json()
+        return {
+            "icon": get_icon(weather['weather'][0]['icon']),
+            "temp": str(round(weather['main']['temp'])) + "°",
+            "desc": weather['weather'][0]['description'].capitalize(),
+        }
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+        return EMPTY_WEATHER
 
 
 if __name__ == "__main__":
+    if not API_TOKEN or not CITY:
+        print(json.dumps(EMPTY_WEATHER))
+        sys.exit(0)
+
     try:
         while True:
-            try:
-                sys.stdout.write(json.dumps(main()) + "\n")
-                sys.stdout.flush()
-                time.sleep(1800)
-            except requests.exceptions.ConnectionError:
-                print("Connection error! Retrying...")
-                time.sleep(2)
+            sys.stdout.write(json.dumps(main()) + "\n")
+            sys.stdout.flush()
+            time.sleep(1800)
 
     except KeyboardInterrupt:
         exit(0)

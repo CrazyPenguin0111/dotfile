@@ -1,8 +1,13 @@
 #!/bin/bash
 
-city=
+city=${WEATHER_CITY:-}
+if [ -z "${city//[[:space:]]/}" ]; then
+    printf '%s\n' '{"text":"","alt":"","tooltip":"","class":""}'
+    exit 0
+fi
+
 cachedir=~/.cache/rbn
-cachefile=${0##*/}-$1
+cachefile=${0##*/}-${1:-}
 
 if [ ! -d $cachedir ]; then
     mkdir -p $cachedir
@@ -19,7 +24,15 @@ IFS=$'\n'
 
 cacheage=$(($(date +%s) - $(stat -c '%Y' "$cachedir/$cachefile")))
 if [ $cacheage -gt 1740 ] || [ ! -s $cachedir/$cachefile ]; then
-    data=($(curl -s https://en.wttr.in/"$city"$1\?0qnT 2>&1))
+    if ! response=$(curl --fail --silent --max-time 15 "https://en.wttr.in/${city// /%20}${1:-}?0qnT"); then
+        printf '%s\n' '{"text":"","alt":"","tooltip":"","class":""}'
+        exit 0
+    fi
+    mapfile -t data <<< "$response"
+    if [ ${#data[@]} -lt 3 ]; then
+        printf '%s\n' '{"text":"","alt":"","tooltip":"","class":""}'
+        exit 0
+    fi
     echo ${data[0]} | cut -f1 -d, > $cachedir/$cachefile
     echo ${data[1]} | sed -E 's/^.{15}//' >> $cachedir/$cachefile
     echo ${data[2]} | sed -E 's/^.{15}//' >> $cachedir/$cachefile
@@ -71,13 +84,13 @@ case $(echo ${weather[1]##*,} | tr '[:upper:]' '[:lower:]') in
     ;;
 *)
     condition=""
-    echo -e "{\"text\":\""$condition"\", \"alt\":\""${weather[0]}"\", \"tooltip\":\""${weather[0]}: $temperature ${weather[1]}"\"}"
     ;;
 esac
 
 #echo $temp $condition
 
-echo -e "{\"text\":\""$temperature $condition"\", \"alt\":\""${weather[0]}"\", \"tooltip\":\""${weather[0]}: $temperature ${weather[1]}"\"}"
+python3 -c 'import json, sys; print(json.dumps({"text": sys.argv[1], "alt": sys.argv[2], "tooltip": sys.argv[3]}))' \
+    "$temperature $condition" "${weather[0]}" "${weather[0]}: $temperature ${weather[1]}"
 
 cached_weather=" $temperature  \n$condition ${weather[1]}"
 
