@@ -16,8 +16,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Reject tracked private files
-        run: sh scripts/check-sensitive-files.sh
+      - name: Reject private files throughout history
+        run: sh scripts/check-sensitive-files.sh --history
       - name: Install Gitleaks
         env:
           GITLEAKS_VERSION: 8.30.1

@@ -53,13 +53,16 @@
 !/Pictures/arch_blue.png
 !/Pictures/arch_wave.png
 !/Pictures/wallpapers/
-/Pictures/**/*.html
-/Pictures/**/*.htm
-/Pictures/**/*.mhtml
-/Pictures/**/*_files/
-/Pictures/**/*.pdf
-/Pictures/**/*.doc
-/Pictures/**/*.docx
+/Pictures/wallpapers/**
+!/Pictures/wallpapers/**/
+!/Pictures/wallpapers/**/*.[pP][nN][gG]
+!/Pictures/wallpapers/**/*.[jJ][pP][gG]
+!/Pictures/wallpapers/**/*.[jJ][pP][eE][gG]
+!/Pictures/wallpapers/**/*.[gG][iI][fF]
+!/Pictures/wallpapers/**/*.[wW][eE][bB][pP]
+!/Pictures/wallpapers/**/*.[sS][vV][gG]
+!/Pictures/wallpapers/**/*.[aA][vV][iI][fF]
+/Pictures/**/*_[fF][iI][lL][eE][sS]/
 
 .env
 .env.*

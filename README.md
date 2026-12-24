@@ -26,7 +26,7 @@ Install [Gitleaks](https://github.com/gitleaks/gitleaks), then enable the local 
 
 ```sh
 git config core.hooksPath .githooks
-sh scripts/check-sensitive-files.sh
+sh scripts/check-sensitive-files.sh --history
 gitleaks git --log-opts=--all --redact=100 --no-banner .
 ```
 

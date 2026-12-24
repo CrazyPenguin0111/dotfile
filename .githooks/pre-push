@@ -3,7 +3,7 @@ set -eu
 
 repository_root=$(git rev-parse --show-toplevel)
 cd "$repository_root"
-sh scripts/check-sensitive-files.sh
+sh scripts/check-sensitive-files.sh --history
 if ! command -v gitleaks >/dev/null 2>&1; then
     printf '%s\n' 'Install Gitleaks before pushing; see README.md.' >&2
     exit 1
